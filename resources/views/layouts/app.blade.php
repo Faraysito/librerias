@@ -19,8 +19,15 @@ content="Tres librerías en Santiago, Antofagasta y Valdivia. Revisa el catálog
 <!-- Solo lo que se repite en todas las páginas -->
 <style>
 .barra { background-color: #1e3757; }
-.boton-marca { background-color: #1e3757; color: #fff; }
-.boton-marca:hover { background-color: #2c4f7c; color: #fff; }
+.boton-marca {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #1e3757;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #2c4f7c;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #162a43;
+    --bs-btn-focus-shadow-rgb: 30, 55, 87;
+}
 .icono { color: #1e3757; }
 </style>
 @show
