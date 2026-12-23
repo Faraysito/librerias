@@ -1,7 +1,7 @@
 INSERT INTO librerias (id, nombre, direccion, created_at, updated_at) VALUES
-(1, 'Librería Centro', 'Calle Ejemplo 120, Santiago', NOW(), NOW()),
-(2, 'Librería Norte', 'Avenida Ejemplo 450, Antofagasta', NOW(), NOW()),
-(3, 'Librería Sur', 'Pasaje Ejemplo 78, Valdivia', NOW(), NOW());
+(1, 'Librería Punta Mira Norte', 'Punta Mira Norte, Coquimbo', NOW(), NOW()),
+(2, 'Librería Punta Mira Sur', 'Punta Mira Sur, Coquimbo', NOW(), NOW()),
+(3, 'Librería Pueblito Peñuelas', 'Pueblito Peñuelas, Coquimbo', NOW(), NOW());
 
 INSERT INTO libros (titulo, autor, precio, id_libreria, created_at, updated_at) VALUES
 ('Martín Rivas', 'Alberto Blest Gana', 8990, 1, DATE_SUB(NOW(), INTERVAL 60 DAY), NOW()),

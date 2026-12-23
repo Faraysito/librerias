@@ -6,7 +6,7 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <meta name="theme-color" content="#1e3757">
 <meta name="description"
-content="Tres librerías en Santiago, Antofagasta y Valdivia. Revisa el catálogo y en cuál está cada libro.">
+content="Tres librerías en Punta Mira y Peñuelas, Coquimbo. Revisa el catálogo y en cuál está cada libro.">
 <title>@yield('titulo', 'Red de Librerías')</title>
 <link rel="icon" type="image/svg+xml" href="{{ asset('img/logo.svg') }}">
 <!-- Bootstrap e iconos -->
