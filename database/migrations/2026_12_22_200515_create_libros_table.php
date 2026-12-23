@@ -6,7 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    // crea la tabla
     public function up(): void
     {
         Schema::create('libros', function (Blueprint $table) {
@@ -21,7 +20,6 @@ return new class extends Migration
         });
     }
 
-    // la borra si haces rollback
     public function down(): void
     {
         Schema::dropIfExists('libros');

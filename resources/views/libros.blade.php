@@ -11,7 +11,6 @@
             </button>
         </div>
 
-        <!-- Filtros -->
         <form method="GET" action="{{ url('/libros') }}" class="row g-3 align-items-end mb-4">
             <div class="col-md-6 col-xl-3">
                 <label for="filtroTitulo" class="form-label">Título</label>
@@ -40,7 +39,6 @@
             </div>
         </form>
 
-        <!-- Tabla -->
         <div class="table-responsive">
             <table class="table align-middle">
                 <thead>
@@ -82,9 +80,6 @@
         </div>
     </section>
 
-    <!-- ========== Modales ========== -->
-
-    <!-- Modal agregar libro -->
     <div class="modal fade" id="agregarLibro" tabindex="-1" aria-labelledby="agregarLibroLabel" aria-hidden="true">
         <div class="modal-dialog">
             <form class="modal-content">
@@ -124,7 +119,6 @@
         </div>
     </div>
 
-    <!-- Modal editar libro -->
     <div class="modal fade" id="editarLibro" tabindex="-1" aria-labelledby="editarLibroLabel" aria-hidden="true">
         <div class="modal-dialog">
             <form class="modal-content">
@@ -163,7 +157,6 @@
         </div>
     </div>
 
-    <!-- Modal que confirma que se guardó -->
     <div class="modal fade" id="modalMensaje" tabindex="-1" aria-labelledby="textoMensaje" aria-hidden="true">
         <div class="modal-dialog modal-sm modal-dialog-centered">
             <div class="modal-content">
@@ -181,7 +174,6 @@
     @parent
     <script>
         $(document).ready(function () {
-            // manda el token CSRF en todas las peticiones
             $.ajaxSetup({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -190,8 +182,6 @@
 
             console.log('Listo para trabajar');
 
-            // ---------- Mensajes ----------
-            // cierra el modal del formulario (si hay uno abierto) y muestra el de confirmación
             function mostrarMensaje(mensaje, modalAbierto) {
                 $('#textoMensaje').text(mensaje);
 
@@ -204,12 +194,10 @@
                 }
             }
 
-            // al cerrar la confirmación recién se recarga la tabla
             $('#modalMensaje').on('hidden.bs.modal', function () {
                 location.reload();
             });
 
-            // 422 = no pasó la validación, 401 y 419 = se venció la sesión
             function mostrarError(jqXHR) {
                 var mensaje = 'Ocurrió un error. Intenta de nuevo.';
 
@@ -222,12 +210,10 @@
                 alert(mensaje);
             }
 
-            // ---------- Agregar ----------
             $('#btn_guardar_libro').on('click', function (event) {
                 event.preventDefault();
                 if (!$(this).closest('form')[0].reportValidity()) return;
 
-                // apaga el botón para que un doble clic no guarde dos veces
                 var boton = $(this).prop('disabled', true);
                 var argumentos = {
                     titulo: $('#tituloLibroInput').val(),
@@ -251,7 +237,6 @@
                 });
             });
 
-            // ---------- Editar, parte 1: abrir el modal con los datos ----------
             $('.edit-libro').on('click', function (event) {
                 event.preventDefault();
                 var idLibro = $(this).data('id');
@@ -267,14 +252,12 @@
                     $('#precioLibroEditarInput').val(respuesta.libro.precio);
                     $('#libreriaLibroEditarInput').val(respuesta.libro.id_libreria);
 
-                    // le paso el ID al botón Guardar del modal
                     $('#btn_editar_libro').data('id', idLibro);
                     $('#editarLibro').modal('show');
                 })
                 .fail(mostrarError);
             });
 
-            // ---------- Editar, parte 2: guardar ----------
             $('#btn_editar_libro').on('click', function (event) {
                 event.preventDefault();
                 if (!$(this).closest('form')[0].reportValidity()) return;
@@ -303,7 +286,6 @@
                 });
             });
 
-            // ---------- Eliminar ----------
             $('.delete-libro').on('click', function (event) {
                 event.preventDefault();
                 var idLibro = $(this).data('id');

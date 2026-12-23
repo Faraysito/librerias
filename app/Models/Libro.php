@@ -11,7 +11,6 @@ class Libro extends Model
 
     protected $fillable = ['titulo', 'autor', 'precio', 'estado', 'id_libreria'];
 
-    // cada libro pertenece a una librería
     public function libreria()
     {
         return $this->belongsTo(Libreria::class, 'id_libreria');
